@@ -14,7 +14,7 @@ Clone the repository.
 
 ### Prerequisites
 
-* Java 21
+* Java 25
 * Maven
 
 ### Running locally
