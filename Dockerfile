@@ -1,4 +1,4 @@
-FROM eclipse-temurin:21-jre-alpine
+FROM eclipse-temurin:25-jre-alpine
 
 ARG USER=default
 ENV HOME=/home/$USER
@@ -21,4 +21,4 @@ USER $USER
 WORKDIR $HOME
 
 COPY --chown=app:app /target/app.jar app.jar
-CMD ["sh", "-c", "java -jar -XX:+UseZGC $JAVA_OPTS app.jar"]
+CMD ["sh", "-c", "java -jar --enable-native-access=ALL-UNNAMED -XX:+UseZGC $JAVA_OPTS app.jar"]
