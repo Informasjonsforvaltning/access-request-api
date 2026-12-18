@@ -6,7 +6,6 @@ import org.springframework.context.annotation.Configuration
 import org.springframework.security.config.annotation.web.builders.HttpSecurity
 import org.springframework.security.config.http.SessionCreationPolicy
 import org.springframework.security.web.SecurityFilterChain
-import org.springframework.security.web.csrf.CookieCsrfTokenRepository
 import org.springframework.security.web.util.matcher.RequestMatcher
 import org.springframework.web.cors.CorsConfiguration
 
@@ -27,7 +26,7 @@ class SecurityConfig(private val corsProperties: CorsProperties) {
         }.csrf {
             it
                 .requireCsrfProtectionMatcher(CsrfRequiredMatcher(corsProperties.originPatterns))
-                .csrfTokenRepository(CookieCsrfTokenRepository.withHttpOnlyFalse())
+                .csrfTokenRepository(RandomCookieCsrfTokenRepository())
         }.sessionManagement {
             it.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
         }.build()
